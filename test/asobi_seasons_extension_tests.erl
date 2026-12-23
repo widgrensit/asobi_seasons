@@ -53,9 +53,9 @@ sup_specs_are_valid() ->
     ?assertEqual(ok, supervisor:check_childspecs(asobi_seasons_extension:sup())).
 
 sup_starts_the_manager() ->
-    [Spec] = asobi_seasons_extension:sup(),
-    ?assertEqual(asobi_seasons_manager, maps:get(id, Spec)),
-    ?assertEqual({asobi_seasons_manager, start_link, []}, maps:get(start, Spec)),
+    [#{id := Id, start := Start}] = asobi_seasons_extension:sup(),
+    ?assertEqual(asobi_seasons_manager, Id),
+    ?assertEqual({asobi_seasons_manager, start_link, []}, Start),
     ?assert(erlang:function_exported(asobi_seasons_manager, start_link, 0)).
 
 %% asobi_sup used to start asobi_season_manager and core used to carry the
@@ -66,7 +66,10 @@ the_extraction_left_nothing_behind_in_core() ->
     ?assertNot(lists:member(asobi_season_manager, Modules)),
     ?assertEqual([], [M || M <- Modules, M =:= asobi_season]),
     {ok, {_Flags, Children}} = asobi_sup:init([]),
-    ?assertEqual([], [S || S <- Children, maps:get(id, S) =:= asobi_season_manager]).
+    ?assertEqual([], [S || S <- Children, child_id(S) =:= asobi_season_manager]).
+
+child_id(#{id := Id}) -> Id;
+child_id({Id, _Start, _Restart, _Shutdown, _Type, _Modules}) -> Id.
 
 %% Not an oversight. The CREATE TABLE is asobi's and has run against live
 %% databases; shipping a second one here would fail on every existing
