@@ -135,6 +135,7 @@ countdown: with no season running, nothing is running out.
 time_remaining() ->
     time_remaining(erlang:system_time(millisecond)).
 
+-doc "Milliseconds left in the active season at `Now`, a millisecond epoch, or `infinity` when none is active.".
 -spec time_remaining(integer()) -> non_neg_integer() | infinity.
 time_remaining(Now) when is_integer(Now) ->
     case current() of
