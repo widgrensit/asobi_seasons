@@ -31,10 +31,12 @@ extraction impossible to judge. The API is Erlang, called from game modules.
 
 -export([info/0, sup/0, owns/0]).
 
+-doc "The extension's name, `seasons`, and the contract version it implements.".
 -spec info() -> asobi_extension:info().
 info() ->
     #{name => seasons, extension_version => 1}.
 
+-doc "One child: the lifecycle clock, `m:asobi_seasons_manager`.".
 -spec sup() -> [supervisor:child_spec()].
 sup() ->
     [
@@ -48,6 +50,7 @@ sup() ->
         }
     ].
 
+-doc "The one table this extension owns: `seasons`.".
 -spec owns() -> asobi_extension:owns().
 owns() ->
     #{tables => [~"seasons"]}.

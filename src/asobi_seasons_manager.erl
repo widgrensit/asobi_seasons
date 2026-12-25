@@ -18,6 +18,7 @@ application has no `mod`, so there is nowhere else it could be started.
 
 -define(DEFAULT_INTERVAL_MS, 60000).
 
+-doc false.
 -spec start_link() -> gen_server:start_ret().
 start_link() ->
     gen_server:start_link({local, ?MODULE}, ?MODULE, [], []).
@@ -27,22 +28,26 @@ start_link() ->
 check_now() ->
     gen_server:call(?MODULE, check_now, 30000).
 
+-doc false.
 -spec init([]) -> {ok, #{interval := pos_integer()}}.
 init([]) ->
     Interval = application:get_env(asobi_seasons, check_interval_ms, ?DEFAULT_INTERVAL_MS),
     _ = erlang:send_after(Interval, self(), check_seasons),
     {ok, #{interval => Interval}}.
 
+-doc false.
 -spec handle_call(term(), gen_server:from(), map()) -> {reply, term(), map()}.
 handle_call(check_now, _From, State) ->
     {reply, asobi_seasons:advance(), State};
 handle_call(_Request, _From, State) ->
     {reply, {error, unknown_request}, State}.
 
+-doc false.
 -spec handle_cast(term(), map()) -> {noreply, map()}.
 handle_cast(_Msg, State) ->
     {noreply, State}.
 
+-doc false.
 -spec handle_info(term(), map()) -> {noreply, map()}.
 handle_info(check_seasons, #{interval := Interval} = State) ->
     _ = asobi_seasons:advance(),
@@ -51,6 +56,7 @@ handle_info(check_seasons, #{interval := Interval} = State) ->
 handle_info(_Info, State) ->
     {noreply, State}.
 
+-doc false.
 -spec terminate(term(), map()) -> ok.
 terminate(_Reason, _State) ->
     ok.

@@ -25,13 +25,22 @@ So this application ships a schema and no migration. See the README.
 -export([table/0, fields/0, indexes/0, generate_id/0]).
 -export([changeset/2, statuses/0]).
 
--doc "The three statuses the manager moves a season through, in order.".
+-doc """
+The three statuses the manager moves a season through, in order.
+
+```erlang
+1> asobi_season:statuses().
+[<<"upcoming">>,<<"active">>,<<"ended">>]
+```
+""".
 -spec statuses() -> [binary(), ...].
 statuses() -> [~"upcoming", ~"active", ~"ended"].
 
+-doc false.
 -spec table() -> binary().
 table() -> ~"seasons".
 
+-doc false.
 -spec fields() -> [#kura_field{}].
 fields() ->
     [
@@ -46,6 +55,7 @@ fields() ->
         #kura_field{name = inserted_at, type = utc_datetime, nullable = false}
     ].
 
+-doc false.
 -spec indexes() -> [{[atom()], map()}].
 indexes() ->
     [
@@ -54,6 +64,7 @@ indexes() ->
         {[ends_at], #{}}
     ].
 
+-doc false.
 -spec generate_id() -> binary().
 generate_id() -> asobi_id:generate().
 
