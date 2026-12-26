@@ -16,6 +16,6 @@
         {check_interval_ms, 60000}
     ]},
     {modules, []},
-    {licenses, ["Apache-2.0"]},
+    {licenses, ["PolyForm-Perimeter-1.0.1"]},
     {links, [{"GitHub", "https://github.com/widgrensit/asobi_seasons"}]}
 ]}.
